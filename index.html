@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kashemir Beauty Studio - Premium Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --studio-green: #3a703b; 
+            --studio-beige: #e5d3b3; 
+            --studio-gold: #c5a880;
+            --studio-cream: #faf5ed; 
+            --text-dark: #1a1a1a;
+            --text-muted: #555555;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--studio-cream);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* شاشة التحميل الافتتاحية */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--studio-cream);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease-out, visibility 0.8s;
+        }
+
+        .splash-logo {
+            width: 250px;
+            max-width: 80%;
+            animation: pulse-logo 1.5s infinite alternate;
+        }
+
+        @keyframes pulse-logo {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            100% { transform: scale(1.05); opacity: 1; }
+        }
+
+        /* الهيدر وتنسيق التحية الذكية مع الهوية البصرية */
+        header {
+            width: 100%;
+            text-align: center;
+            padding: 35px 0 25px;
+            background-color: white;
+            border-bottom: 1px solid rgba(197, 168, 128, 0.25);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.01);
+            margin-bottom: 15px;
+        }
+
+        .greeting-text {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            color: var(--studio-green);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .brand-logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main-logo {
+            width: 230px; 
+            max-width: 85%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            padding-bottom: 60px;
+        }
+
+        .category-header {
+            text-align: center;
+            margin: 45px 0 25px;
+            position: relative;
+        }
+
+        .category-header h2 {
+            display: inline-block;
+            background: var(--studio-cream);
+            padding: 0 25px;
+            color: var(--studio-green);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 1.05rem;
+            z-index: 2;
+            position: relative;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .category-header::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right,  rgba(197,168,128,0), rgba(197,168,128,0.6), rgba(197,168,128,0));
+            left: 0;
+            top: 50%;
+            z-index: 1;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .menu-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 95px 95px 25px 25px; 
+            padding: 12px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(58, 112, 59, 0.07);
+            border-color: rgba(197, 168, 128, 0.4);
+        }
+
+        .img-wrapper {
+            width: 100%;
+            height: 145px;
+            border-radius: 85px 85px 15px 15px;
+            overflow: hidden;
+            background-color: #eee;
+            position: relative;
+        }
+
+        .img-wrapper.skeleton {
+            background: linear-gradient(90deg, #f0e6d2 25%, #faf5ed 50%, #f0e6d2 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite linear;
+        }
+
+        @keyframes skeleton-loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 1;
+            transition: opacity 0.5s ease, transform 0.4s ease;
+            image-rendering: -webkit-optimize-contrast;
+        }
+
+        .img-wrapper.skeleton img {
+            opacity: 0;
+        }
+
+        .menu-card:hover .img-wrapper img {
+            transform: scale(1.02);
+        }
+
+        .menu-card h3 {
+            font-size: 0.95rem;
+            margin: 18px 0 12px;
+            color: var(--text-dark);
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .order-btn {
+            background-color: var(--studio-green);
+            color: white;
+            border: 1px solid transparent;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            width: 85%;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(52, 112, 59, 0.15);
+        }
+
+        .order-btn:hover {
+            background-color: white;
+            color: var(--studio-green);
+            border-color: var(--studio-green);
+            box-shadow: 0 6px 15px rgba(52, 112, 59, 0.1);
+        }
+
+        .order-btn:active {
+            transform: scale(0.96);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(27, 49, 28, 0.4);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 35px;
+            border-radius: 30px;
+            width: 85%;
+            max-width: 380px;
+            text-align: left;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            border: 1px solid rgba(225, 225, 225, 0.5);
+        }
+
+        .modal-content h3 {
+            color: var(--studio-green);
+            border-bottom: 1px solid var(--studio-gold);
+            padding-bottom: 12px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 1.25rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(197, 168, 128, 0.4);
+            background: var(--studio-cream);
+            box-sizing: border-box;
+            outline: none;
+            font-size: 0.88rem;
+            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+            transition: border-color 0.2s;
+        }
+
+        .form-group select:focus, .form-group input:focus {
+            border-color: var(--studio-green);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .confirm-btn {
+            background: var(--studio-green);
+            color: white;
+            border: none;
+            flex: 2;
+            padding: 15px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 4px 12px rgba(52, 112, 59, 0.2);
+        }
+
+        .confirm-btn:hover {
+            background-color: #2e592f;
+        }
+
+        .cancel-btn {
+            background: #f5f5f5;
+            color: #555;
+            border: none;
+            flex: 1;
+            padding: 15px;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .cancel-btn:hover {
+            background-color: #eaeaea;
+        }
+
+        @media (max-width: 480px) {
+            .menu-grid { gap: 15px; }
+            .menu-card { border-radius: 80px 80px 20px 20px; }
+            .img-wrapper { height: 135px; border-radius: 70px 70px 12px 12px; }
+            .main-logo { width: 190px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- شاشة التحميل الافتتاحية باللوجو المباشر الجديد -->
+<div id="splash-screen">
+    <img src="https://i.postimg.cc/vHjbR9Tm/Bez-fona-cvetnoj-vertikal'nyj-1.png" alt="Kashemir Logo" class="splash-logo">
+</div>
+
+<header>
+    <div id="dynamic-greeting" class="greeting-text"></div>
+    <div class="brand-logo-container">
+        <!-- لوجو الصالون في الهيدر برابط مباشر جديد -->
+        <img src="https://i.postimg.cc/vHjbR9Tm/Bez-fona-cvetnoj-vertikal'nyj-1.png" alt="Kashemir Logo" class="main-logo">
+    </div>
+</header>
+
+<div class="container">
+    
+    <div class="category-header"><h2>Горячие напитки</h2></div>
+    <div class="menu-grid">
+        <div class="menu-card">
+            <div class="img-wrapper skeleton">
+                <img src="https://i.postimg.cc/CMcwN9VZ/IMG-0847.jpg" alt="Латте" onload="this.parentElement.classList.remove('skeleton')">
+            </div>
+            <h3>Латте</h3>
+            <button class="order-btn" onclick="openModal('Латте', true)">ЗАКАЗАТЬ</button>
+        </div>
+        <div class="menu-card">
+            <div class="img-wrapper skeleton">
+                <img src="https://i.postimg.cc/MZ9zDg8y/IMG-0848.jpg" alt="Капучино" onload="this.parentElement.classList.remove('skeleton')">
+            </div>
+            <h3>Капучино</h3>
+            <button class="order-btn" onclick="openModal('Капучино', true)">ЗАКАЗАТЬ</button>
+        </div>
+        <div class="menu-card">
+            <div class="img-wrapper skeleton">
+                <img src="https://i.postimg.cc/NGdQ4ZwR/IMG-0849.jpg" alt="Американо" onload="this.parentElement.classList.remove('skeleton')">
+            </div>
+            <h3>Американо</h3>
+            <button class="order-btn" onclick="openModal('Американо', true)">ЗАКАЗАТЬ</button>
+        </div>
+        <div class="menu-card">
+            <div class="img-wrapper skeleton">
+                <img src="https://i.postimg.cc/ryfqJ7LG/IMG-0850.jpg" alt="Мокко" onload="this.parentElement.classList.remove('skeleton')">
+            </div>
+            <h3>Мокко</h3>
+            <button class="order-btn" onclick="openModal('Мокко', true)">ЗАКАЗАТЬ</button>
+        </div>
+        <div class="menu-card">
+            <div class="img-wrapper skeleton">
+                <img src="https://i.postimg.cc/CMcwN9VG/IMG-0852.jpg" alt="Зеленый чай" onload="this.parentElement.classList.remove('skeleton')">
+            </div>
+            <h3>Зеленый чай</h3>
+            <button class="order-btn" onclick="openModal('Зеленый чай', true)">ЗАКАЗАТЬ</button>
+        </div>
+        <div class="menu-card">
+            <div class="img-wrapper skeleton">
+                <img src="https://i.postimg.cc/sD8sFSXk/IMG-0853.jpg" alt="Черный чай" onload="this.parentElement.classList.remove('skeleton')">
+            </div>
+            <h3>Черный чай</h3>
+            <button class="order-btn" onclick="openModal('Черный чай', true)">ЗАКАЗАТЬ</button>
+        </div>
+    </div>
+
+    <div class="category-header"><h2>Холодные напитки</h2></div>
+    <div class="menu-grid">
+        <div class="menu-card">
+            <div class="img-wrapper skeleton">
+                <img src="https://i.postimg.cc/RV84rfhz/IMG-0854.jpg" alt="Айс Латте" onload="this.parentElement.classList.remove('skeleton')">
+            </div>
+            <h3>Айс Латте</h3>
+            <button class="order-btn" onclick="openModal('Айс Латте', true)">ЗАКАЗАТЬ</button>
+        </div>
+        <div class="menu-card">
+            <div class="img-wrapper skeleton">
+                <img src="https://i.postimg.cc/PrcTGZJx/IMG-0856.png" alt="Айс Испанский Латте" onload="this.parentElement.classList.remove('skeleton')">
+            </div>
+            <h3>Айс Испанский Латте</h3>
+            <button class="order-btn" onclick="openModal('Айс Испанский Латте', true)">ЗАКАЗАТЬ</button>
+        </div>
+        <div class="menu-card">
+            <div class="img-wrapper skeleton">
+                <img src="https://i.postimg.cc/wTPgKJMM/IMG-0857.jpg" alt="Взбитый кофе" onload="this.parentElement.classList.remove('skeleton')">
+            </div>
+            <h3>Взбитый кофе</h3>
+            <button class="order-btn" onclick="openModal('Взбитый кофе', true)">ЗАКАЗАТЬ</button>
+        </div>
+    </div>
+
+    <div class="category-header"><h2>Вода</h2></div>
+    <div class="menu-grid">
+        <div class="menu-card">
+            <div class="img-wrapper skeleton">
+                <img src="https://i.postimg.cc/rFbM6WsT/IMG-0858.jpg" alt="Вода с газом" onload="this.parentElement.classList.remove('skeleton')">
+            </div>
+            <h3>Вода (с газом)</h3>
+            <button class="order-btn" onclick="openModal('Вода (с газом)', false)">ЗАКАЗАТЬ</button>
+        </div>
+        <div class="menu-card">
+            <div class="img-wrapper skeleton">
+                <img src="https://i.postimg.cc/rFbM6WsT/IMG-0858.jpg" alt="Вода без газа" onload="this.parentElement.classList.remove('skeleton')">
+            </div>
+            <h3>Вода (без газа)</h3>
+            <button class="order-btn" onclick="openModal('Вода (без газа)', false)">ЗАКАЗАТЬ</button>
+        </div>
+    </div>
+</div>
+
+<div id="orderModal" class="modal">
+    <div class="modal-content">
+        <h3 id="modalItemName">Название</h3>
+        
+        <div class="form-group">
+            <label>Введите ваше ФИО:</label>
+            <input type="text" id="customerName" placeholder="Иванов Иван Иванович">
+        </div>
+
+        <div id="coffeeOptions">
+            <div class="form-group">
+                <label>Сахар / Шоколад:</label>
+                <select id="sugarOption">
+                    <option value="Без сахара">Без сахара</option>
+                    <option value="1 ложка">1 ложка</option>
+                    <option value="2 ложки">2 ложки</option>
+                    <option value="3 ложки">3 ложки</option>
+                    <option value="3 ложки или больше">3 ложки или больше</option>
+                    <option value="Шоколад">Шоколад</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Сироп:</label>
+                <select id="syrupOption">
+                    <option value="Без сиропа">Без сиропа</option>
+                    <option value="Шоколад">Шоколад</option>
+                    <option value="Орех">Орех</option>
+                    <option value="Карамель">Карамель</option>
+                    <option value="Ваниль">Ваниль</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="modal-actions">
+            <button class="confirm-btn" onclick="sendOrder()">ПОДТВЕРДИТЬ</button>
+            <button class="cancel-btn" onclick="closeModal()">ОТМЕНА</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // إخفاء شاشة التحميل
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const splash = document.getElementById('splash-screen');
+            splash.style.opacity = '0';
+            setTimeout(() => {
+                splash.style.display = 'none';
+            }, 800);
+        }, 1200);
+    });
+
+    // التحية الذكية
+    const setDynamicGreeting = () => {
+        const hour = new Date().getHours();
+        let greetingText = '';
+        
+        if (hour >= 0 && hour < 12) {
+            greetingText = 'Доброе утро'; 
+        } else if (hour >= 12 && hour < 18) {
+            greetingText = 'Добрый день'; 
+        } else {
+            greetingText = 'Добрый вечер'; 
+        }
+        
+        document.getElementById('dynamic-greeting').innerText = greetingText;
+    };
+    setDynamicGreeting();
+
+    // إعدادات التليجرام
+    const BOT_TOKEN = '8115112793:AAETXQ7Yie5iNwQ-hUjEFsFiGGO9jVkVefk';
+    const CHAT_ID = '5052816790';
+    let selectedItem = '';
+    let hasExtras = true;
+
+    function openModal(item, extras) {
+        selectedItem = item;
+        hasExtras = extras;
+        document.getElementById('modalItemName').innerText = item;
+        document.getElementById('customerName').value = ''; 
+        document.getElementById('coffeeOptions').style.display = extras ? 'block' : 'none';
+        document.getElementById('orderModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('orderModal').style.display = 'none';
+    }
+
+    function sendOrder() {
+        const fullname = document.getElementById('customerName').value.trim();
+        const sugar = document.getElementById('sugarOption').value;
+        const syrup = document.getElementById('syrupOption').value;
+
+        if (!fullname) {
+            alert('Пожалуйста, введите ваше ФИО!');
+            return;
+        }
+
+        let text = `✨ **Новый заказ из Kashemir** ✨\n\n`;
+        text += `☕ **Напиток:** ${selectedItem}\n`;
+        text += `👤 **Клиент (ФИО):** ${fullname}\n`; 
+        
+        if (hasExtras) {
+            text += `🍬 **Сахар/Шоколад:** ${sugar}\n`;
+            text += `🍯 **Сироп:** ${syrup}\n`;
+        }
+
+        fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: CHAT_ID,
+                text: text,
+                parse_mode: 'Markdown'
+            })
+        }).then(res => {
+            if (res.ok) {
+                alert('Заказ успешно отправлен!');
+                closeModal();
+            }
+        });
+    }
+
+    window.onclick = function(event) {
+        if (event.target == document.getElementById('orderModal')) closeModal();
+    }
+</script>
+
+</body>
+</html>

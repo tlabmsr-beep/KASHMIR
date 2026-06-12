@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kashemir Beauty Studio - Premium Menu</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --studio-green: #3a703b; 
@@ -13,6 +13,12 @@
             --studio-cream: #faf5ed; 
             --text-dark: #1a1a1a;
             --text-muted: #555555;
+        }
+
+        /* إضافة Smooth Scroll وتحديد المسافة العلوية عشان شريط التنقل */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px; 
         }
 
         body {
@@ -25,27 +31,23 @@
             flex-direction: column;
             align-items: center;
             -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
 
         /* شاشة التحميل الافتتاحية */
         #splash-screen {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0; width: 100%; height: 100%;
             background-color: var(--studio-cream);
             display: flex;
-            justify-content: center;
-            align-items: center;
+            justify-content: center; align-items: center;
             z-index: 9999;
-            transition: opacity 0.8s ease-out, visibility 0.8s;
+            transition: opacity 1.2s ease-out, visibility 1.2s;
         }
 
         .splash-logo {
-            width: 250px;
-            max-width: 80%;
-            animation: pulse-logo 1.5s infinite alternate;
+            width: 250px; max-width: 80%;
+            animation: pulse-logo 2s infinite alternate;
         }
 
         @keyframes pulse-logo {
@@ -53,520 +55,603 @@
             100% { transform: scale(1.05); opacity: 1; }
         }
 
-        /* الهيدر وتنسيق التحية الذكية مع الهوية البصرية */
+        /* الهيدر */
         header {
             width: 100%;
             text-align: center;
-            padding: 35px 0 25px;
-            background-color: white;
-            border-bottom: 1px solid rgba(197, 168, 128, 0.25);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.01);
-            margin-bottom: 15px;
+            padding: 40px 0 25px;
+            background-color: var(--studio-cream);
+            border-bottom: 1px solid rgba(197, 168, 128, 0.15);
         }
 
         .greeting-text {
             font-family: 'Cinzel', serif;
-            font-size: 1.1rem;
+            font-size: 1.5rem; 
             color: var(--studio-green);
             letter-spacing: 3px;
             text-transform: uppercase;
-            margin-bottom: 15px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .guest-subtitle {
+            font-size: 0.9rem;
+            color: var(--studio-gold);
+            letter-spacing: 2px;
+            margin-bottom: 25px;
             font-weight: 500;
+            font-style: italic;
         }
 
         .brand-logo-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            display: flex; justify-content: center; align-items: center;
+            margin-bottom: 10px;
         }
 
         .main-logo {
-            width: 230px; 
-            max-width: 85%;
-            height: auto;
-            object-fit: contain;
+            width: 240px; max-width: 85%; height: auto; object-fit: contain;
+        }
+
+        /* شريط الأقسام العائم (Sticky Nav) */
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 245, 237, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(197, 168, 128, 0.25);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .sticky-nav a {
+            text-decoration: none;
+            color: var(--studio-green);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .sticky-nav a:hover {
+            color: var(--studio-gold);
         }
 
         .container {
-            width: 90%;
-            max-width: 600px;
-            padding-bottom: 60px;
+            width: 90%; max-width: 600px; padding-bottom: 100px;
         }
 
         .category-header {
-            text-align: center;
-            margin: 45px 0 25px;
-            position: relative;
+            text-align: center; margin: 45px 0 25px; position: relative;
         }
 
         .category-header h2 {
-            display: inline-block;
-            background: var(--studio-cream);
-            padding: 0 25px;
-            color: var(--studio-green);
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            font-size: 1.05rem;
-            z-index: 2;
-            position: relative;
-            margin: 0;
-            font-weight: 500;
+            display: inline-block; background: var(--studio-cream); padding: 0 25px;
+            color: var(--studio-green); text-transform: uppercase; letter-spacing: 4px;
+            font-size: 1.05rem; z-index: 2; position: relative; margin: 0; font-weight: 500;
         }
 
         .category-header::after {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 1px;
+            content: ''; position: absolute; width: 100%; height: 1px;
             background: linear-gradient(to right,  rgba(197,168,128,0), rgba(197,168,128,0.6), rgba(197,168,128,0));
-            left: 0;
-            top: 50%;
-            z-index: 1;
+            left: 0; top: 50%; z-index: 1;
         }
 
-        .menu-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-        }
+        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
 
         .menu-card {
-            background: rgba(255, 255, 255, 0.75);
+            background: rgba(255, 255, 255, 0.5);
             backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
             border-radius: 95px 95px 25px 25px; 
-            padding: 12px;
-            text-align: center;
+            padding: 12px; text-align: center;
             box-shadow: 0 8px 32px rgba(31, 38, 135, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+            border: 1px solid rgba(197, 168, 128, 0.3);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
         }
 
         .menu-card:hover {
             transform: translateY(-6px);
             box-shadow: 0 15px 35px rgba(58, 112, 59, 0.07);
-            border-color: rgba(197, 168, 128, 0.4);
+            border-color: rgba(197, 168, 128, 0.6);
         }
 
         .img-wrapper {
-            width: 100%;
-            height: 145px;
-            border-radius: 85px 85px 15px 15px;
-            overflow: hidden;
-            background-color: #eee;
-            position: relative;
-        }
-
-        .img-wrapper.skeleton {
-            background: linear-gradient(90deg, #f0e6d2 25%, #faf5ed 50%, #f0e6d2 75%);
-            background-size: 200% 100%;
-            animation: skeleton-loading 1.5s infinite linear;
-        }
-
-        @keyframes skeleton-loading {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
+            width: 100%; height: 145px;
+            border-radius: 85px 85px 15px 15px; overflow: hidden; background-color: #eee;
         }
 
         .img-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 1;
-            transition: opacity 0.5s ease, transform 0.4s ease;
-            image-rendering: -webkit-optimize-contrast;
+            width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;
         }
 
-        .img-wrapper.skeleton img {
-            opacity: 0;
-        }
-
-        .menu-card:hover .img-wrapper img {
-            transform: scale(1.02);
-        }
+        .menu-card:hover .img-wrapper img { transform: scale(1.02); }
 
         .menu-card h3 {
-            font-size: 0.95rem;
-            margin: 18px 0 12px;
-            color: var(--text-dark);
-            font-weight: 500;
-            letter-spacing: 1px;
+            font-size: 0.95rem; margin: 18px 0 12px; color: var(--text-dark); font-weight: 500; letter-spacing: 1px;
         }
 
+        /* زر الطلب مع تأثير اللمعان الذهبي */
         .order-btn {
             background-color: var(--studio-green);
-            color: white;
-            border: 1px solid transparent;
-            padding: 10px 20px;
-            border-radius: 25px;
-            cursor: pointer;
-            width: 85%;
-            font-size: 0.75rem;
-            letter-spacing: 2px;
-            margin-bottom: 8px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 10px rgba(52, 112, 59, 0.15);
+            color: white; border: 1px solid transparent;
+            padding: 10px 20px; border-radius: 25px; cursor: pointer;
+            width: 85%; font-size: 0.75rem; letter-spacing: 2px;
+            margin-bottom: 8px; font-weight: 500;
+            transition: all 0.3s ease; box-shadow: 0 4px 10px rgba(52, 112, 59, 0.15);
+            position: relative; overflow: hidden;
         }
 
-        .order-btn:hover {
-            background-color: white;
-            color: var(--studio-green);
-            border-color: var(--studio-green);
-            box-shadow: 0 6px 15px rgba(52, 112, 59, 0.1);
+        /* تأثير اللمعان */
+        .order-btn::after {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            animation: shimmer 4s infinite;
         }
 
-        .order-btn:active {
-            transform: scale(0.96);
+        @keyframes shimmer {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
         }
 
+        .order-btn:hover { background-color: var(--studio-cream); color: var(--studio-green); border-color: var(--studio-green); }
+
+        /* نافذة الطلب */
         .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(27, 49, 28, 0.4);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(27, 49, 28, 0.4); backdrop-filter: blur(6px);
+            z-index: 1000; justify-content: center; align-items: center;
         }
 
         .modal-content {
-            background: white;
-            padding: 35px;
-            border-radius: 30px;
-            width: 85%;
-            max-width: 380px;
-            text-align: left;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
-            border: 1px solid rgba(225, 225, 225, 0.5);
+            background: var(--studio-cream); padding: 35px; border-radius: 30px;
+            width: 85%; max-width: 380px; box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            border: 1px solid rgba(197, 168, 128, 0.5);
         }
 
         .modal-content h3 {
-            color: var(--studio-green);
-            border-bottom: 1px solid var(--studio-gold);
-            padding-bottom: 12px;
-            margin-top: 0;
-            margin-bottom: 25px;
-            font-size: 1.25rem;
-            letter-spacing: 1px;
-            font-weight: 600;
+            color: var(--studio-green); border-bottom: 1px solid var(--studio-gold);
+            padding-bottom: 12px; margin-top: 0; margin-bottom: 25px;
+            font-size: 1.25rem; letter-spacing: 1px; font-weight: 600;
         }
 
-        .form-group {
-            margin-bottom: 20px;
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 9px; font-weight: 500; font-size: 0.8rem; color: var(--text-muted); }
+        .form-group select, .form-group input { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid rgba(197, 168, 128, 0.6); outline: none; font-size: 0.88rem; font-family: 'Montserrat', sans-serif; }
+        .form-group select:focus, .form-group input:focus { border-color: var(--studio-green); }
+
+        .modal-actions { display: flex; gap: 15px; margin-top: 30px; }
+        .confirm-btn, .cancel-btn { padding: 15px; border-radius: 14px; font-weight: 600; font-size: 0.85rem; cursor: pointer; border: none; }
+        .confirm-btn { background: var(--studio-green); color: white; flex: 2; box-shadow: 0 4px 12px rgba(52, 112, 59, 0.2); position: relative; overflow: hidden; }
+        .cancel-btn { background: #e5d3b3; color: #1a1a1a; flex: 1; }
+
+        /* شريط الطلب المعتاد */
+        #usualOrderBanner {
+            position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 450px; background: linear-gradient(135deg, #ffffff, var(--studio-cream));
+            border: 1px solid var(--studio-gold); border-radius: 20px; padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: space-between;
+            z-index: 900; transition: bottom 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        .form-group label {
-            display: block;
-            margin-bottom: 9px;
-            font-weight: 500;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            letter-spacing: 0.5px;
+        .banner-text { font-size: 0.8rem; color: var(--text-dark); line-height: 1.4; }
+        .banner-text strong { color: var(--studio-green); display: block; font-size: 0.95rem; margin-top: 2px; }
+        .banner-btn { background: var(--studio-green); color: white; border: none; padding: 10px 18px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+
+        /* شاشة تأكيد الطلب الديناميكية */
+        #successOverlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(250, 245, 237, 0.95); backdrop-filter: blur(10px);
+            z-index: 10000; display: none; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; transition: opacity 0.5s ease;
         }
 
-        .form-group select, .form-group input {
-            width: 100%;
-            padding: 12px;
-            border-radius: 12px;
-            border: 1px solid rgba(197, 168, 128, 0.4);
-            background: var(--studio-cream);
-            box-sizing: border-box;
-            outline: none;
-            font-size: 0.88rem;
-            color: var(--text-dark);
-            font-family: 'Montserrat', sans-serif;
-            transition: border-color 0.2s;
+        .success-box { text-align: center; transform: translateY(20px); transition: transform 0.5s ease; width: 90%; max-width: 400px; }
+        .success-overlay-active .success-box { transform: translateY(0); }
+
+        .success-logo { width: 180px; margin-bottom: 30px; animation: fadeInDown 1s ease; }
+        
+        @keyframes fadeInDown {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
 
-        .form-group select:focus, .form-group input:focus {
-            border-color: var(--studio-green);
-        }
+        .icon-container { width: 100px; height: 100px; margin: 0 auto 20px; position: relative; display: flex; justify-content: center; align-items: center; }
+        .success-title { font-family: 'Cinzel', serif; font-size: 1.3rem; color: var(--studio-green); margin-bottom: 10px; font-weight: 600; }
+        .success-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 30px; }
 
-        .modal-actions {
-            display: flex;
-            gap: 15px;
-            margin-top: 30px;
+        /* أزرار السوشيال ميديا في شاشة النجاح */
+        .entertainment-box { display: flex; flex-direction: column; gap: 12px; align-items: center; width: 100%; }
+        
+        .vk-btn {
+            background: linear-gradient(45deg, #2787F5, #1B6DC1);
+            color: white; text-decoration: none; padding: 12px 25px; border-radius: 25px;
+            font-size: 0.85rem; font-weight: 500; letter-spacing: 1px; width: 80%;
+            box-shadow: 0 4px 15px rgba(39, 135, 245, 0.3); transition: transform 0.3s;
         }
+        .vk-btn:hover { transform: scale(1.05); }
 
-        .confirm-btn {
-            background: var(--studio-green);
-            color: white;
-            border: none;
-            flex: 2;
-            padding: 15px;
-            border-radius: 14px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            letter-spacing: 1.5px;
-            cursor: pointer;
-            transition: background 0.2s;
-            box-shadow: 0 4px 12px rgba(52, 112, 59, 0.2);
+        .insta-btn {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white; text-decoration: none; padding: 12px 25px; border-radius: 25px;
+            font-size: 0.85rem; font-weight: 500; letter-spacing: 1px; width: 80%;
+            box-shadow: 0 4px 15px rgba(220, 39, 67, 0.2); transition: transform 0.3s;
         }
+        .insta-btn:hover { transform: scale(1.05); }
 
-        .confirm-btn:hover {
-            background-color: #2e592f;
+        .close-success-btn {
+            background: transparent; border: 1px solid var(--studio-gold); color: var(--studio-green);
+            padding: 10px 20px; border-radius: 20px; font-size: 0.8rem; cursor: pointer; width: 60%; transition: all 0.3s;
+            margin-top: 5px;
         }
+        .close-success-btn:hover { background: var(--studio-gold); color: white; }
 
-        .cancel-btn {
-            background: #f5f5f5;
-            color: #555;
-            border: none;
-            flex: 1;
-            padding: 15px;
-            border-radius: 14px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
+        /* الانيميشن الخاص بالمشروبات */
+        .hot-icon svg { width: 70px; height: 70px; fill: none; stroke: var(--studio-gold); stroke-width: 2; }
+        .steam { stroke: var(--studio-gold); stroke-width: 2; fill: none; stroke-linecap: round; animation: rise 2s infinite ease-in-out; }
+        .steam:nth-child(2) { animation-delay: 0.5s; }
+        .steam:nth-child(3) { animation-delay: 1s; }
+        @keyframes rise { 0% { opacity: 0; transform: translateY(5px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-15px); } }
 
-        .cancel-btn:hover {
-            background-color: #eaeaea;
-        }
+        .cold-icon svg { width: 70px; height: 70px; fill: none; stroke: var(--studio-green); stroke-width: 2; }
+        .ice { animation: float-ice 3s infinite ease-in-out; }
+        .ice:nth-child(2) { animation-delay: 1.5s; }
+        @keyframes float-ice { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 
         @media (max-width: 480px) {
             .menu-grid { gap: 15px; }
             .menu-card { border-radius: 80px 80px 20px 20px; }
             .img-wrapper { height: 135px; border-radius: 70px 70px 12px 12px; }
-            .main-logo { width: 190px; }
+            .main-logo { width: 210px; }
+            .sticky-nav a { font-size: 0.75rem; }
         }
     </style>
 </head>
 <body>
 
-<!-- شاشة التحميل الافتتاحية باللوجو المباشر الجديد -->
+<!-- شاشة التحميل الافتتاحية باللوجو الجديد -->
 <div id="splash-screen">
-    <img src="https://i.postimg.cc/vHjbR9Tm/Bez-fona-cvetnoj-vertikal'nyj-1.png" alt="Kashemir Logo" class="splash-logo">
+    <img src="https://i.postimg.cc/tJCcCrMc/Qaqa.png" alt="Kashemir Logo Splash" class="splash-logo">
 </div>
 
 <header>
     <div id="dynamic-greeting" class="greeting-text"></div>
+    <div class="guest-subtitle">Наша любимая гостья ✨</div>
     <div class="brand-logo-container">
-        <!-- لوجو الصالون في الهيدر برابط مباشر جديد -->
         <img src="https://i.postimg.cc/vHjbR9Tm/Bez-fona-cvetnoj-vertikal'nyj-1.png" alt="Kashemir Logo" class="main-logo">
     </div>
 </header>
 
+<!-- شريط الأقسام العائم للتنقل السلس -->
+<div class="sticky-nav">
+    <a href="#hot-drinks">Горячие</a>
+    <a href="#cold-drinks">Холодные</a>
+    <a href="#water-drinks">Вода</a>
+</div>
+
 <div class="container">
     
-    <div class="category-header"><h2>Горячие напитки</h2></div>
+    <div id="hot-drinks" class="category-header"><h2>Горячие напитки</h2></div>
     <div class="menu-grid">
         <div class="menu-card">
-            <div class="img-wrapper skeleton">
-                <img src="https://i.postimg.cc/CMcwN9VZ/IMG-0847.jpg" alt="Латте" onload="this.parentElement.classList.remove('skeleton')">
-            </div>
+            <div class="img-wrapper"><img src="https://i.postimg.cc/CMcwN9VZ/IMG-0847.jpg" alt="Латте"></div>
             <h3>Латте</h3>
-            <button class="order-btn" onclick="openModal('Латте', true)">ЗАКАЗАТЬ</button>
+            <button class="order-btn" onclick="openModal('Латте')">ЗАКАЗАТЬ</button>
         </div>
         <div class="menu-card">
-            <div class="img-wrapper skeleton">
-                <img src="https://i.postimg.cc/MZ9zDg8y/IMG-0848.jpg" alt="Капучино" onload="this.parentElement.classList.remove('skeleton')">
-            </div>
+            <div class="img-wrapper"><img src="https://i.postimg.cc/MZ9zDg8y/IMG-0848.jpg" alt="Капучино"></div>
             <h3>Капучино</h3>
-            <button class="order-btn" onclick="openModal('Капучино', true)">ЗАКАЗАТЬ</button>
+            <button class="order-btn" onclick="openModal('Капучино')">ЗАКАЗАТЬ</button>
         </div>
         <div class="menu-card">
-            <div class="img-wrapper skeleton">
-                <img src="https://i.postimg.cc/NGdQ4ZwR/IMG-0849.jpg" alt="Американо" onload="this.parentElement.classList.remove('skeleton')">
-            </div>
+            <div class="img-wrapper"><img src="https://i.postimg.cc/NGdQ4ZwR/IMG-0849.jpg" alt="Американо"></div>
             <h3>Американо</h3>
-            <button class="order-btn" onclick="openModal('Американо', true)">ЗАКАЗАТЬ</button>
+            <button class="order-btn" onclick="openModal('Американо')">ЗАКАЗАТЬ</button>
         </div>
         <div class="menu-card">
-            <div class="img-wrapper skeleton">
-                <img src="https://i.postimg.cc/ryfqJ7LG/IMG-0850.jpg" alt="Мокко" onload="this.parentElement.classList.remove('skeleton')">
-            </div>
+            <div class="img-wrapper"><img src="https://i.postimg.cc/ryfqJ7LG/IMG-0850.jpg" alt="Мокко"></div>
             <h3>Мокко</h3>
-            <button class="order-btn" onclick="openModal('Мокко', true)">ЗАКАЗАТЬ</button>
+            <button class="order-btn" onclick="openModal('Мокко')">ЗАКАЗАТЬ</button>
         </div>
         <div class="menu-card">
-            <div class="img-wrapper skeleton">
-                <img src="https://i.postimg.cc/CMcwN9VG/IMG-0852.jpg" alt="Зеленый чай" onload="this.parentElement.classList.remove('skeleton')">
-            </div>
+            <div class="img-wrapper"><img src="https://i.postimg.cc/CMcwN9VG/IMG-0852.jpg" alt="Зеленый чай"></div>
             <h3>Зеленый чай</h3>
-            <button class="order-btn" onclick="openModal('Зеленый чай', true)">ЗАКАЗАТЬ</button>
+            <button class="order-btn" onclick="openModal('Зеленый чай')">ЗАКАЗАТЬ</button>
         </div>
         <div class="menu-card">
-            <div class="img-wrapper skeleton">
-                <img src="https://i.postimg.cc/sD8sFSXk/IMG-0853.jpg" alt="Черный чай" onload="this.parentElement.classList.remove('skeleton')">
-            </div>
+            <div class="img-wrapper"><img src="https://i.postimg.cc/sD8sFSXk/IMG-0853.jpg" alt="Черный чай"></div>
             <h3>Черный чай</h3>
-            <button class="order-btn" onclick="openModal('Черный чай', true)">ЗАКАЗАТЬ</button>
+            <button class="order-btn" onclick="openModal('Черный чай')">ЗАКАЗАТЬ</button>
         </div>
     </div>
 
-    <div class="category-header"><h2>Холодные напитки</h2></div>
+    <div id="cold-drinks" class="category-header"><h2>Холодные напитки</h2></div>
     <div class="menu-grid">
         <div class="menu-card">
-            <div class="img-wrapper skeleton">
-                <img src="https://i.postimg.cc/RV84rfhz/IMG-0854.jpg" alt="Айс Латте" onload="this.parentElement.classList.remove('skeleton')">
-            </div>
+            <div class="img-wrapper"><img src="https://i.postimg.cc/RV84rfhz/IMG-0854.jpg" alt="Айс Латте"></div>
             <h3>Айс Латте</h3>
-            <button class="order-btn" onclick="openModal('Айс Латте', true)">ЗАКАЗАТЬ</button>
+            <button class="order-btn" onclick="openModal('Айс Латте')">ЗАКАЗАТЬ</button>
         </div>
         <div class="menu-card">
-            <div class="img-wrapper skeleton">
-                <img src="https://i.postimg.cc/PrcTGZJx/IMG-0856.png" alt="Айс Испанский Латте" onload="this.parentElement.classList.remove('skeleton')">
-            </div>
+            <div class="img-wrapper"><img src="https://i.postimg.cc/PrcTGZJx/IMG-0856.png" alt="Айс Испанский Латте"></div>
             <h3>Айс Испанский Латте</h3>
-            <button class="order-btn" onclick="openModal('Айс Испанский Латте', true)">ЗАКАЗАТЬ</button>
+            <button class="order-btn" onclick="openModal('Айс Испанский Латте')">ЗАКАЗАТЬ</button>
         </div>
         <div class="menu-card">
-            <div class="img-wrapper skeleton">
-                <img src="https://i.postimg.cc/wTPgKJMM/IMG-0857.jpg" alt="Взбитый кофе" onload="this.parentElement.classList.remove('skeleton')">
-            </div>
-            <h3>Взбитый кофе</h3>
-            <button class="order-btn" onclick="openModal('Взбитый кофе', true)">ЗАКАЗАТЬ</button>
+            <div class="img-wrapper"><img src="https://i.postimg.cc/MT0D2WP4/IMG-0923.png" alt="Мохито"></div>
+            <h3>Мохито</h3>
+            <button class="order-btn" onclick="openModal('Мохито')">ЗАКАЗАТЬ</button>
         </div>
     </div>
 
-    <div class="category-header"><h2>Вода</h2></div>
+    <div id="water-drinks" class="category-header"><h2>Вода</h2></div>
     <div class="menu-grid">
         <div class="menu-card">
-            <div class="img-wrapper skeleton">
-                <img src="https://i.postimg.cc/rFbM6WsT/IMG-0858.jpg" alt="Вода с газом" onload="this.parentElement.classList.remove('skeleton')">
-            </div>
+            <div class="img-wrapper"><img src="https://i.postimg.cc/rFbM6WsT/IMG-0858.jpg" alt="Вода с газом"></div>
             <h3>Вода (с газом)</h3>
-            <button class="order-btn" onclick="openModal('Вода (с газом)', false)">ЗАКАЗАТЬ</button>
+            <button class="order-btn" onclick="openModal('Вода (с газом)')">ЗАКАЗАТЬ</button>
         </div>
         <div class="menu-card">
-            <div class="img-wrapper skeleton">
-                <img src="https://i.postimg.cc/rFbM6WsT/IMG-0858.jpg" alt="Вода без газа" onload="this.parentElement.classList.remove('skeleton')">
-            </div>
+            <div class="img-wrapper"><img src="https://i.postimg.cc/rFbM6WsT/IMG-0858.jpg" alt="Вода без газа"></div>
             <h3>Вода (без газа)</h3>
-            <button class="order-btn" onclick="openModal('Вода (без газа)', false)">ЗАКАЗАТЬ</button>
+            <button class="order-btn" onclick="openModal('Вода (без газа)')">ЗАКАЗАТЬ</button>
         </div>
     </div>
 </div>
 
+<!-- شريط طلب العميل المعتاد -->
+<div id="usualOrderBanner">
+    <div class="banner-text">
+        ✨ Повторить ваш любимый заказ: 
+        <strong id="usualDrinkName">Напиток</strong>
+    </div>
+    <button class="banner-btn" onclick="triggerUsualOrder()">ДА!</button>
+</div>
+
+<!-- نافذة الطلب -->
 <div id="orderModal" class="modal">
     <div class="modal-content">
         <h3 id="modalItemName">Название</h3>
         
         <div class="form-group">
             <label>Введите ваше ФИО:</label>
-            <input type="text" id="customerName" placeholder="Иванов Иван Иванович">
+            <input type="text" id="customerName" placeholder="Иванов Иван">
         </div>
 
-        <div id="coffeeOptions">
-            <div class="form-group">
-                <label>Сахар / Шоколад:</label>
-                <select id="sugarOption">
-                    <option value="Без сахара">Без сахара</option>
-                    <option value="1 ложка">1 ложка</option>
-                    <option value="2 ложки">2 ложки</option>
-                    <option value="3 ложки">3 ложки</option>
-                    <option value="3 ложки или больше">3 ложки или больше</option>
-                    <option value="Шоколад">Шоколад</option>
-                </select>
-            </div>
+        <div class="form-group">
+            <label>Имя мастера:</label>
+            <input type="text" id="masterName" placeholder="Например: Анна">
+        </div>
 
-            <div class="form-group">
-                <label>Сироп:</label>
-                <select id="syrupOption">
-                    <option value="Без сиропа">Без сиропа</option>
-                    <option value="Шоколад">Шоколад</option>
-                    <option value="Орех">Орех</option>
-                    <option value="Карамель">Карамель</option>
-                    <option value="Ваниль">Ваниль</option>
-                </select>
-            </div>
+        <div id="sugarGroup" class="form-group">
+            <label>Сахар / Добавки:</label>
+            <select id="sugarOption">
+                <option value="Без сахара">Без сахара</option>
+                <option value="1 ложка">1 ложка</option>
+                <option value="2 ложки">2 ложки</option>
+                <option value="3 ложки">3 ложки</option>
+                <option value="3 ложки или больше">3 ложки или больше</option>
+                <option value="Конфета">Конфета (к напитку)</option>
+            </select>
+        </div>
+
+        <div id="syrupGroup" class="form-group">
+            <label>Сироп:</label>
+            <select id="syrupOption">
+                <option value="Без сиропа">Без сиропа</option>
+                <option value="Шоколад">Шоколад</option>
+                <option value="Орех">Орех</option>
+                <option value="Карамель">Карамель</option>
+                <option value="Ваниль">Ваниль</option>
+            </select>
         </div>
 
         <div class="modal-actions">
-            <button class="confirm-btn" onclick="sendOrder()">ПОДТВЕРДИТЬ</button>
+            <button class="confirm-btn" id="submitBtn" onclick="sendOrder()">ПОДТВЕРДИТЬ</button>
             <button class="cancel-btn" onclick="closeModal()">ОТМЕНА</button>
         </div>
     </div>
 </div>
 
+<!-- شاشة النجاح الديناميكية مع الترفيه واللوجو -->
+<div id="successOverlay">
+    <div class="success-box">
+        <img src="https://i.postimg.cc/vHjbR9Tm/Bez-fona-cvetnoj-vertikal'nyj-1.png" alt="Kashemir Logo" class="success-logo">
+        
+        <div id="dynamicIcon" class="icon-container"></div>
+        <div class="success-title">Ваш напиток уже готовится ✨</div>
+        <div class="success-desc">Пожалуйста, ожидайте.<br>Мы принесем его вам очень скоро!</div>
+        
+        <div class="entertainment-box">
+            <!-- زر VK المضاف حديثاً -->
+            <a href="https://vk.ru/kashemir_nn" target="_blank" class="vk-btn">Мы ВКонтакте 💙</a>
+            <!-- تم الاحتفاظ بإنستجرام لمنح العميلة خيارات أوسع للتفاعل -->
+            <a href="https://instagram.com/" target="_blank" class="insta-btn">Наш Instagram 🤍</a>
+            
+            <button onclick="closeSuccess()" class="close-success-btn">Вернуться к меню</button>
+        </div>
+    </div>
+</div>
+
 <script>
-    // إخفاء شاشة التحميل
+    const menuConfig = {
+        'Латте': { sugar: true, syrup: true, type: 'hot' },
+        'Капучино': { sugar: true, syrup: true, type: 'hot' },
+        'Американо': { sugar: true, syrup: true, type: 'hot' },
+        'Мокко': { sugar: true, syrup: true, type: 'hot' },
+        'Зеленый чай': { sugar: true, syrup: false, type: 'hot' },
+        'Черный чай': { sugar: true, syrup: false, type: 'hot' },
+        'Айс Латте': { sugar: true, syrup: true, type: 'cold' },
+        'Айс Испанский Латте': { sugar: true, syrup: true, type: 'cold' },
+        'Мохито': { sugar: true, syrup: false, type: 'cold' },
+        'Вода (с газом)': { sugar: false, syrup: false, type: 'cold' },
+        'Вода (без газа)': { sugar: false, syrup: false, type: 'cold' }
+    };
+
+    let selectedItem = '';
+    let successTimeout;
+
     window.addEventListener('load', () => {
         setTimeout(() => {
-            const splash = document.getElementById('splash-screen');
-            splash.style.opacity = '0';
-            setTimeout(() => {
-                splash.style.display = 'none';
-            }, 800);
-        }, 1200);
+            document.getElementById('splash-screen').style.opacity = '0';
+            setTimeout(() => document.getElementById('splash-screen').style.display = 'none', 1200); 
+            checkUsualOrder();
+        }, 3000); 
     });
 
-    // التحية الذكية
-    const setDynamicGreeting = () => {
-        const hour = new Date().getHours();
-        let greetingText = '';
-        
-        if (hour >= 0 && hour < 12) {
-            greetingText = 'Доброе утро'; 
-        } else if (hour >= 12 && hour < 18) {
-            greetingText = 'Добрый день'; 
-        } else {
-            greetingText = 'Добрый вечер'; 
+    const hour = new Date().getHours();
+    document.getElementById('dynamic-greeting').innerText = 
+        (hour >= 0 && hour < 12) ? 'Доброе утро,' : 
+        (hour >= 12 && hour < 18) ? 'Добрый день,' : 'Добрый вечер,';
+
+    function checkUsualOrder() {
+        const savedDrink = localStorage.getItem('kash_drink');
+        if (savedDrink && menuConfig[savedDrink]) {
+            document.getElementById('usualDrinkName').innerText = savedDrink;
+            setTimeout(() => {
+                document.getElementById('usualOrderBanner').style.bottom = '30px';
+            }, 500);
         }
-        
-        document.getElementById('dynamic-greeting').innerText = greetingText;
-    };
-    setDynamicGreeting();
+    }
 
-    // إعدادات التليجرام
-    const BOT_TOKEN = '8115112793:AAETXQ7Yie5iNwQ-hUjEFsFiGGO9jVkVefk';
-    const CHAT_ID = '5052816790';
-    let selectedItem = '';
-    let hasExtras = true;
+    function triggerUsualOrder() {
+        const savedDrink = localStorage.getItem('kash_drink');
+        openModal(savedDrink, true); 
+        document.getElementById('usualOrderBanner').style.bottom = '-100px';
+    }
 
-    function openModal(item, extras) {
+    function openModal(item, isFromBanner = false) {
         selectedItem = item;
-        hasExtras = extras;
+        const config = menuConfig[item];
+
         document.getElementById('modalItemName').innerText = item;
-        document.getElementById('customerName').value = ''; 
-        document.getElementById('coffeeOptions').style.display = extras ? 'block' : 'none';
+        document.getElementById('sugarGroup').style.display = config.sugar ? 'block' : 'none';
+        document.getElementById('syrupGroup').style.display = config.syrup ? 'block' : 'none';
+
+        document.getElementById('customerName').value = localStorage.getItem('kash_name') || '';
+        document.getElementById('masterName').value = localStorage.getItem('kash_master') || '';
+        
+        if (isFromBanner) {
+            if (config.sugar) document.getElementById('sugarOption').value = localStorage.getItem('kash_sugar') || 'Без сахара';
+            if (config.syrup) document.getElementById('syrupOption').value = localStorage.getItem('kash_syrup') || 'Без сиропа';
+        } else {
+            document.getElementById('sugarOption').value = 'Без сахара';
+            document.getElementById('syrupOption').value = 'Без сиропа';
+        }
+
         document.getElementById('orderModal').style.display = 'flex';
+        document.getElementById('usualOrderBanner').style.bottom = '-100px'; 
     }
 
     function closeModal() {
         document.getElementById('orderModal').style.display = 'none';
     }
 
+    const BOT_TOKEN = '8115112793:AAETXQ7Yie5iNwQ-hUjEFsFiGGO9jVkVefk';
+    const CHAT_ID = '5052816790';
+
     function sendOrder() {
         const fullname = document.getElementById('customerName').value.trim();
+        const masterName = document.getElementById('masterName').value.trim();
         const sugar = document.getElementById('sugarOption').value;
         const syrup = document.getElementById('syrupOption').value;
+        const config = menuConfig[selectedItem];
 
-        if (!fullname) {
-            alert('Пожалуйста, введите ваше ФИО!');
+        const nameParts = fullname.split(/\s+/);
+        if (nameParts.length < 2 || nameParts.some(part => part.length < 2)) {
+            alert('Пожалуйста, введите полное ФИО (минимум два слова, каждое от 2 букв).');
             return;
         }
 
+        if (!masterName) {
+            alert('Пожалуйста, введите имя мастера!');
+            return;
+        }
+
+        localStorage.setItem('kash_name', fullname);
+        localStorage.setItem('kash_master', masterName);
+        localStorage.setItem('kash_drink', selectedItem);
+        if (config.sugar) localStorage.setItem('kash_sugar', sugar);
+        if (config.syrup) localStorage.setItem('kash_syrup', syrup);
+
         let text = `✨ **Новый заказ из Kashemir** ✨\n\n`;
         text += `☕ **Напиток:** ${selectedItem}\n`;
-        text += `👤 **Клиент (ФИО):** ${fullname}\n`; 
+        text += `👤 **Гостья:** ${fullname}\n`; 
+        text += `👩‍🎨 **Мастер:** ${masterName}\n`; 
         
-        if (hasExtras) {
-            text += `🍬 **Сахар/Шоколад:** ${sugar}\n`;
-            text += `🍯 **Сироп:** ${syrup}\n`;
-        }
+        if (config.sugar) text += `🍬 **Сахар/Добавки:** ${sugar}\n`;
+        if (config.syrup) text += `🍯 **Сироп:** ${syrup}\n`;
+
+        const btn = document.getElementById('submitBtn');
+        btn.innerText = 'ОТПРАВКА...';
+        btn.disabled = true;
 
         fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                chat_id: CHAT_ID,
-                text: text,
-                parse_mode: 'Markdown'
-            })
+            body: JSON.stringify({ chat_id: CHAT_ID, text: text, parse_mode: 'Markdown' })
         }).then(res => {
+            btn.innerText = 'ПОДТВЕРДИТЬ';
+            btn.disabled = false;
             if (res.ok) {
-                alert('Заказ успешно отправлен!');
                 closeModal();
+                showSuccessAnimation(config.type);
             }
         });
+    }
+
+    function showSuccessAnimation(type) {
+        const iconContainer = document.getElementById('dynamicIcon');
+        
+        if (type === 'hot') {
+            iconContainer.innerHTML = `
+                <div class="hot-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path class="steam" d="M8 8 C 8 4, 10 4, 10 0" />
+                        <path class="steam" d="M12 8 C 12 4, 14 4, 14 0" />
+                        <path class="steam" d="M16 8 C 16 4, 18 4, 18 0" />
+                        <path d="M4 8 H 20 V 15 C 20 18.3 17.3 21 14 21 H 10 C 6.7 21 4 18.3 4 15 V 8 Z" />
+                        <path d="M20 10 H 22 C 23.1 10 24 10.9 24 12 C 24 13.1 23.1 14 22 14 H 20" />
+                    </svg>
+                </div>`;
+        } else {
+            iconContainer.innerHTML = `
+                <div class="cold-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M6 4 L 18 4 L 16 22 L 8 22 Z" />
+                        <rect class="ice" x="9" y="12" width="4" height="4" />
+                        <rect class="ice" x="13" y="16" width="3" height="3" />
+                        <path d="M15 4 L 18 0" stroke-width="1.5" />
+                    </svg>
+                </div>`;
+        }
+
+        const overlay = document.getElementById('successOverlay');
+        overlay.style.display = 'flex';
+        setTimeout(() => overlay.style.opacity = '1', 50);
+        setTimeout(() => overlay.classList.add('success-overlay-active'), 50);
+
+        // تم تعديل وقت الإغلاق التلقائي ليصبح 15 ثانية (15000 ملي ثانية)
+        clearTimeout(successTimeout);
+        successTimeout = setTimeout(() => {
+            closeSuccess();
+        }, 15000);
+    }
+
+    function closeSuccess() {
+        const overlay = document.getElementById('successOverlay');
+        overlay.style.opacity = '0';
+        overlay.classList.remove('success-overlay-active');
+        setTimeout(() => overlay.style.display = 'none', 500);
     }
 
     window.onclick = function(event) {
